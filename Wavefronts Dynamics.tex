@@ -61,7 +61,7 @@
 	\end{abstract}
 	
 	\maketitle
-	
+		
 	% ==========================================
 	\section{Introduction and Motivation}
 	\label{sec:intro}
@@ -69,23 +69,29 @@
 	
 	\subsection{Historical Context and the Nature of the Continuum}
 	\label{subsec:historical}
-	In the traditional ZFC (Zermelo-Fraenkel set theory with the Axiom of Choice) framework, the construction of the real continuum carries a strong ``non-constructive'' and ``existential'' flavor. The size of the continuum is forcibly assigned via the Axiom of Power Set, which directly leads to the undecidability of the Continuum Hypothesis (CH). The set of real numbers becomes a static black box of unknown size and obscure internal structure. Furthermore, to operate within this unstructured set of real numbers, traditional mathematics is forced to introduce the Axiom of Choice (AC), thereby triggering pathological phenomena severely detached from physical reality, such as non-measurable sets.
+	In the standard ZFC (Zermelo-Fraenkel set theory with the Axiom of Choice) framework, the construction of the real continuum carries a fundamentally ``non-constructive'' and ``existential'' character. The real line is conceptualized as a completed, static continuum composed of extensionless points \cite{bell2005continuous}. While ZFC provides an exceptionally powerful apparatus for classical analysis, the size of the continuum remains independent of the standard axioms, as demonstrated by the undecidability of the Continuum Hypothesis \cite{godel1947what, cohen1966set} and modern perspectives on the set-theoretic multiverse \cite{hamkins2012set}. Furthermore, the reliance on the Axiom of Choice allows for the existence of mathematically rigorous yet computationally and physically unrealizable structures, such as non-measurable sets and paradoxical decompositions \cite{moore2012zermelo, wagon1993banach}. These purely existential results highlight a fundamental gap between the static set-theoretic continuum and the algorithmic, generative nature of modern computational sciences.
 	
-	Throughout the history of mathematics, there has been a profound philosophical tear regarding the essence of the continuum. ZFC set theory presupposes the real axis as an \textit{a priori} ``Actual Infinity'' whole; whereas Intuitionism, represented by Brouwer, strongly opposes this non-constructivity, insisting that the continuum should be grasped as a ``Potential Infinity'' process continuously extending. However, traditional intuitionism makes classical calculus difficult to develop. On the other hand, J. H. Conway's Surreal Numbers made highly aesthetic ontological contributions but present immense inconveniences in representation and algebraic operations, leading to a ``recursion disaster'' in practical computations.
+	Throughout the history of mathematics, there has been a profound philosophical divergence regarding the essence of the continuum. While ZFC presupposes the real axis as an \textit{a priori} ``Actual Infinity'', Intuitionism and constructive mathematics, pioneered by Brouwer and Bishop, offer an alternative perspective \cite{brouwer1927domains, bishop1967foundations}. They insist that the continuum should be grasped as a ``Potential Infinity''—an ongoing, dynamic process of generation \cite{dummett2000elements, bridges1987varieties}. However, despite their rigorous algorithmic foundations, traditional constructive approaches often face challenges in mainstream analytical applications due to their heavy notational overhead and the loss of certain global geometric intuitions. 
+	
+	Beyond general philosophical frameworks, alternative algebraic constructions have also attempted to model the continuum generatively. While classical Dedekind cuts \cite{dedekind1872continuity} rely on completed infinite sets of rationals, J. H. Conway's Surreal Numbers \cite{conway1976onag, knuth1974surreal} construct a rich continuum via a recursive binary generation tree. Conceptually, this tree-like generation shares a deep structural affinity with dynamic systems. Yet, from an algorithmic perspective, surreal arithmetic suffers from severe computational intractability. The recursive definitions of addition and multiplication lead to an exponential explosion in computational complexity, often referred to as the ``recursion disaster'' \cite{gonshor1986introduction, rubinstein2014analysis}, making them prohibitive for practical computations.
+	
 	
 	\subsection{The Perspective of Wavefront Dynamics}
 	\label{subsec:perspective}
-	This paper aims to propose a novel framework of \textbf{Wavefront Dynamics}. Its core objective is to build a solid constructive bridge between the ``potential infinity'' of intuitionism and the ``actual infinity'' of classical analysis, while completely avoiding the pathological computational complexity of surreal numbers. 
+	To bridge these foundational gaps, this paper proposes a novel framework of \textbf{Wavefront Dynamics}. Its core objective is to build a solid constructive bridge between the ``potential infinity'' of intuitionism and the ``actual infinity'' of classical analysis, while completely avoiding the computational intractability inherent in surreal numbers. 
 	
-	This generative philosophy is deeply inspired by the construction of the \textit{Alexander Horned Sphere} in topology. Our system proves that as long as the underlying discrete algebraic group is endowed with a computational power evolution mechanism, through infinite wavefront reproduction, both the macroscopic cardinality and the microscopic topology of the continuum will naturally emerge as limit structures. Real numbers are no longer a static point set imposed by axioms, but the inevitable algebraic corollary of the exhaustive evolution of underlying computational power.
+	This generative philosophy is deeply inspired by the iterative construction of the \textit{Alexander Horned Sphere} \cite{alexander1924example} and the broader study of wild embeddings in geometric topology \cite{daverman2007decompositions}. In topology, the Horned Sphere demonstrates how an infinite, recursive branching process can generate a limit structure with profoundly different macroscopic properties (e.g., a non-simply connected exterior) from its finite stages. Analogously, our system demonstrates that as long as the underlying discrete algebraic group is endowed with a computational power evolution mechanism, through infinite wavefront reproduction, both the macroscopic cardinality and the microscopic topology of the continuum will naturally emerge as limit structures. Within this framework, real numbers are no longer a static point set imposed by axioms, but the inevitable algebraic corollary of the exhaustive evolution of underlying computational power.
+	
 	
 	\subsection{Overview of the Main Pipeline}
 	\label{subsec:overview}
-	The main thread of this paper can be summarized by the following pipeline:
+	The main thread of this paper can be summarized by the following generative pipeline:
 	\[
 	(u,v) \longmapsto (x,w)=(\pi(u),\pi(v)) \longmapsto q=x-w.
 	\]
-	That is: \textbf{The underlying system first generates a two-dimensional multiplicative phase point, and the traditional rational axis is merely a one-dimensional observation layer obtained through a ``difference readout''.}
+	That is: \textbf{The underlying system first generates a two-dimensional multiplicative phase point, and the traditional rational axis is merely a one-dimensional observation layer obtained through a ``difference readout''.} This perspective shifts the foundational focus from the static continuum of real numbers to the dynamic, higher-dimensional algebraic pre-space from which observable quantities emerge.
+	
+	
 	
 	% ==========================================
 	\section{Terminology and Notation}
@@ -102,6 +108,10 @@
 		\item \textbf{First Generation Depth \(C_-(q)\):} The minimum algebraic depth required for a rational number \(q\) to emerge via the difference readout for the very first time.
 	\end{itemize}
 	
+	
+	
+	
+
 	% ==========================================
 	\section{The Underlying Exponential Space and Multiplicative Wavefronts}
 	\label{sec:exponential}
@@ -109,19 +119,24 @@
 	
 	\subsection{Exponential Filtration and Algebraic Depth}
 	\label{subsec:underlying}
-	The underlying system is primarily not a numerical space, but an \textbf{exponential generation space}. It only records which prime directions, with what exponents, and through how many algebraic operations a state is generated.
+	The underlying system is primarily not a numerical space, but an \textbf{exponential generation space}. It only records which prime directions, with what exponents, and through how many algebraic operations a state is generated. Structurally, this space can be viewed through the lens of geometric group theory as a Cayley graph generated by prime bases, where the distance between states is measured by the word metric \cite{bridson1999metric}.
 	
-	In the single-sided space \(V\), the \(k\)-th order state layer (i.e., the sphere of radius \(k\) on the algebraic graph) is:
+	In the single-sided space \(V\), the \(k\)-th order state layer (i.e., the sphere of radius \(k\) on the algebraic Cayley graph) is defined by its algebraic depth (word length) \(L(u)\):
 	\[
 	V_k = \{u \in V : L(u) = k\}.
 	\]
-	The single-sided cumulative state layer is \(V_{\le k} = \bigcup_{0 \le i \le k} V_i\).
+	The single-sided cumulative state layer is defined as the union of all states up to depth \(k\):
+	\[
+	V_{\le k} = \bigcup_{0 \le i \le k} V_i.
+	\]
+	The sequence \(V_{\le 0} \subset V_{\le 1} \subset \dots \subset V_{\le k}\) forms a natural \textit{filtration} of the state space. In modern computational topology, filtrations are the standard mathematical apparatus for tracking how macroscopic topological features emerge and persist as a system grows \cite{edelsbrunner2010computational}.
 	
-	The double-sided state space of the system consists of two independent single-sided spaces. At an evolution depth of \(k\), the left and right sides grow independently, and their double-sided effective exploration space is the independent Cartesian product:
+	The double-sided state space of the system consists of two independent single-sided spaces. At an evolution depth of \(k\), the left and right sides grow independently, and their double-sided effective exploration space is the independent Cartesian product of their respective filtrations:
 	\[
 	S_{\le k} = V_{\le k} \times V_{\le k}.
 	\]
-	The initial state is \((u_0, v_0) = (0, 0)\). This is the \textbf{zero vector in the exponential space}, corresponding to the multiplicative identity base point under projection.
+	The initial state is \((u_0, v_0) = (0, 0)\). This acts as the \textbf{zero vector in the exponential space}, corresponding to the multiplicative identity base point under projection.
+	
 	
 	\subsection{Multiplicative Evaluation Mapping}
 	\label{subsec:multiplicative}
@@ -196,9 +211,15 @@
 	\label{sec:dedekind}
 	% ==========================================
 	
+	
 	\subsection{Deterministic Black-Box Topological Discriminators}
 	\label{subsec:discriminator}
-	Let \(T\) be an unknown target entity. A \textit{deterministic black-box topological discriminator} \(f_T : \mathbb{Q} \longrightarrow \{-1, 0, +1\}\) provides strict relative positional information between a queried state \(q\) and \(T\), corresponding to \(q < T\), \(q = T\), and \(q > T\). This is independent of any metric distance.
+	Let \(T\) be an unknown target entity. A \textit{deterministic black-box topological discriminator} \(f_T : \mathbb{Q} \longrightarrow \{-1, 0, +1\}\) is defined as a \textbf{deterministic algorithm} that provides strict relative positional information between a queried state \(q\) and \(T\), corresponding to \(q < T\), \(q = T\), and \(q > T\). This feedback is purely topological (order-theoretic) and is entirely independent of any metric distance.
+	
+	It is crucial to note that unlike theoretical ``oracles'' in computability theory that may encode uncomputable information, \(f_T\) is strictly a computable subroutine. This design aligns with standard black-box comparison models found in algorithm design and \textbf{Information-Based Complexity (IBC)} \cite{traub1988information}, where a system interacts with a target exclusively through a well-defined input-output interface without needing an explicit algebraic representation of \(T\).
+	
+	Establishing our wavefront dynamics under this strict, deterministic algorithmic setting provides a rigorous mathematical baseline. Furthermore, it deliberately leaves room for future generalizations: by relaxing the deterministic nature of \(f_T\), subsequent research can naturally extend this framework to probabilistic or noisy comparison models (e.g., noisy binary search \cite{karp2007noisy}). This effectively bridges our topological continuum construction with stochastic processes and algorithmic learning theory.
+	
 	
 	\subsection{Dynamic Dedekind Filters}
 	\label{subsec:dynamic_filters}
@@ -224,12 +245,14 @@
 	
 	\subsection{Ontological Flip and Axiomatic Completion}
 	\label{subsec:ontological_flip}
-	Under Wavefront Dynamics, we perform an ontological flip: a real number is defined as a \textbf{mathematical object that can be legitimately ``captured'' by some black-box topological discriminator}. The completion of the real numbers emerges organically:
+	Under Wavefront Dynamics, we perform an ontological flip: a real number is defined as a \textbf{mathematical object that can be legitimately ``captured'' by some black-box topological discriminator}. 
+	
+	This perspective deeply echoes David Hilbert's axiomatic structuralism \cite{hilbert1899grundlagen}, which asserts that mathematical entities should be defined not by their intrinsic substance, but by the relations and operations they satisfy. Instead of constructing real numbers bottom-up via traditional Dedekind cuts or Cauchy sequences, we define them operationally through their interaction with the algorithmic discriminator. Consequently, the classical properties of the real continuum emerge organically, aligning perfectly with Hilbert's characterization of \(\mathbb{R}\) as the unique complete Archimedean ordered field \cite{hilbert1900zahlbegriff}:
 	\begin{enumerate}
-		\item \textbf{Ordered:} The discriminator strictly returns \(\{-1, 0, +1\}\).
-		\item \textbf{Archimedean:} The wavefront exhaustively generates \(\mathbb{Q}\).
-		\item \textbf{Completeness:} The supremum of lower bounds and infimum of upper bounds coincide exactly at the target \(T\).
-		\item \textbf{Field:} The interval bounds are strictly rational, naturally inheriting field operations.
+		\item \textbf{Ordered:} The discriminator strictly returns \(\{-1, 0, +1\}\), establishing a rigorous total order.
+		\item \textbf{Archimedean:} The wavefront exhaustively generates \(\mathbb{Q}\), ensuring no infinitesimal gaps remain.
+		\item \textbf{Completeness:} The supremum of lower bounds and infimum of upper bounds coincide exactly at the target \(T\), fulfilling the completeness axiom.
+		\item \textbf{Field:} The interval bounds are strictly rational, naturally inheriting and extending field operations to the target \(T\).
 	\end{enumerate}
 	
 	% ==========================================
@@ -257,24 +280,24 @@
 		\item \textbf{Difference Readout:} \(q = x - w\) compresses the 2D phase point into a 1D rational scale, forming a convergent dynamic Dedekind filter.
 	\end{enumerate}
 	
+	
+	
 	\subsection{Open Problem: The Intrinsic Computational Complexity of Irrational Numbers}
 	\label{subsec:open_problem}
 	\begin{question}\label{q:complexity}
 		For a given irrational number \(T\), what is the asymptotic growth rate of the required evolution depth \(k_0\) as the precision \(\varepsilon\) shrinks (i.e., \(k_0 = \mathcal{O}_T(\varepsilon)\))? Do different irrational numbers exhibit fundamentally different depth growth functions?
 	\end{question}
 	
-	\subsection{Outlook: From Independent Evolution to Total Budget Partitioning}
+	\subsection{Outlook: A Novel Paradigm for Computable Analysis}
 	\label{subsec:outlook}
-	In this paper, we assumed that \(x\) and \(w\) enjoy independent computational power. However, if we view the system as a unified multiplicative dynamical entity, the evolution scale will be the \textbf{Total Budget \(B = L(x) + L(w)\)}.
+	The formulation of Question \ref{q:complexity} naturally bridges our wavefront dynamics with the broader fields of \textbf{Computable Analysis} \cite{weihrauch2000computable} and the \textbf{Computational Complexity of Real Numbers} \cite{ko1991complexity}. 
 	
-	Once the total budget is introduced, the system must perform \textbf{Word Length Partitioning} between \(x\) and \(w\). This competition for resources will break the independent square grid, causing constant-product (hyperbolic) and constant-ratio (ray) structures to interweave. Subsequent work will directly enter this complete two-dimensional multiplicative toric system, studying its topological dynamics and fractal dimension transitions driven by the total budget.
+	Traditionally, the complexity of real numbers is studied through the lens of Turing machines generating Cauchy sequences or Dedekind cuts, measuring standard time or space complexity. In contrast, our framework offers a purely topological and dynamical alternative. By quantifying the ``algorithmic effort'' required for a deterministic black-box discriminator to capture an irrational target, the evolution depth \(k_0\) serves as a novel metric for intrinsic complexity. 
 	
-	\bibliographystyle{amsplain} 
-	\begin{thebibliography}{9}
-		\bibitem{conway2000}
-		Conway, J. H. \textit{On Numbers and Games}. A K Peters/CRC Press, 2000.
-		\bibitem{brouwer1912}
-		Brouwer, L. E. J. \textit{Intuitionism and Formalism}. Bulletin of the American Mathematical Society, 1913.
-	\end{thebibliography}
+	This suggests that irrational numbers can be fundamentally classified not just by their algebraic properties or Diophantine approximation measures, but by their \textit{wavefront capture complexity}. Future research along this trajectory promises to provide new methodological tools for computable analysis, potentially revealing deep connections between discrete algorithmic dynamics, topological order, and the fine-grained computational structure of the real continuum.
+	
+	
+	\bibliographystyle{amsplain}  
+	\bibliography{ref}     
 	
 \end{document}
