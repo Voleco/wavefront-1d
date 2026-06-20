@@ -1,0 +1,387 @@
+\documentclass[12pt, reqno, a4paper]{amsart}
+
+% 常用宏包 (Packages)
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc}    
+\usepackage{lmodern}       
+\usepackage{amssymb}       
+\usepackage{mathrsfs}       
+\usepackage{mathtools}     
+\usepackage{enumitem}      
+\usepackage{graphicx}       
+\usepackage{xcolor}         
+\usepackage{tikz-cd}       
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[margin=1.2in]{geometry}
+
+% --- 风格 1: Plain (正文斜体，适合定理、引理等) ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+% --- 风格 2: Definition (正文直立，适合定义、例子等) ---
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+
+% --- 风格 3: Remark (标题斜体，正文直立，适合注记) ---
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{note}{Note}
+
+% 自定义数学命令 (Macros)
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ker}{Ker}
+
+% 文档信息 (Top Matter)
+\title[Wavefront Dynamics]{Wavefront Dynamics: Rebuilding the One-Dimensional Continuum via Multiplicative Filtered Rationals}
+
+\author{Anonymous Author(s)}
+\address{Independent Researcher}
+\email{author@example.com}
+
+\subjclass[2020]{Primary 37B15; Secondary 11G99} 
+
+\keywords{Wavefront dynamics, free abelian groups, arithmetic geometry, Dedekind cuts, real continuum}
+
+\date{\today}
+
+% ==========================================
+% 正文开始
+% ==========================================
+\begin{document}
+	
+	\begin{abstract}
+		In the traditional Zermelo-Fraenkel set theory with the Axiom of Choice (ZFC), the real continuum is often treated as a static, pre-existing entity, which leads to non-constructive pathologies and obscures the computational complexity of real numbers. In this paper, we propose a novel generative framework, termed Wavefront Dynamics, to rebuild the one-dimensional real continuum. By introducing a discrete, prime-based exponential space constrained by a finite computational budget, we generate a two-dimensional multiplicative phase space. The traditional rational axis is then recovered merely as a one-dimensional ``difference readout'' of this underlying phase space. We prove that this finite-budget wavefront exhaustively covers the rational numbers and naturally induces a dynamic Dedekind filter. As the computational budget tends to infinity, this filter converges to the real continuum without relying on any pre-defined distance metrics. This approach bridges the gap between potential infinity and actual infinity, endowing the real numbers with intrinsic computational complexity and interference structure.
+	\end{abstract}
+	
+	\maketitle
+	
+	\section{Introduction and Motivation}
+	
+	\subsection{Historical Context and the Nature of the Continuum}
+	In the traditional ZFC (Zermelo-Fraenkel set theory with the Axiom of Choice) framework, the construction of the real continuum carries a strong ``non-constructive'' and ``existential'' flavor. The size of the continuum (i.e., the cardinality of the power set \(2^{\aleph_0}\)) is forcibly assigned via the Axiom of Power Set, which directly leads to the undecidability of the Continuum Hypothesis (CH) within ZFC. The set of real numbers becomes a static black box of unknown size and obscure internal structure. Furthermore, to operate within this unstructured set of real numbers, traditional mathematics is forced to introduce the Axiom of Choice (AC), thereby triggering pathological phenomena severely detached from physical reality, such as non-measurable sets (Vitali sets).
+	
+	Throughout the history of mathematics, there has been a profound philosophical tear regarding the essence of the continuum. ZFC set theory presupposes the real axis as an \textit{a priori} ``Actual Infinity'' whole; whereas Intuitionism, represented by Brouwer, strongly opposes this non-constructivity, insisting that the continuum should be grasped as a ``Potential Infinity'' process continuously extending, akin to ``free choice sequences''. However, traditional intuitionism, by rejecting the law of excluded middle, makes classical calculus difficult to develop, keeping it marginalized from mainstream physics and applied mathematics for a long time.
+	
+	On the other hand, in attempts to explore dynamically generated number systems, J. H. Conway's Surreal Numbers made highly aesthetic ontological contributions. Surreal numbers endow the dynamic generation of numbers with the concept of a ``birthday'' through a game mechanism of ``left sets and right sets''. However, they present immense inconveniences in representation and algebraic operations: the highly recursive definitions of addition and multiplication lead to a ``recursion disaster'' in practical computations. Meanwhile, as a non-Archimedean field, the surreal number field contains a vast amount of infinitesimals and transfinite numbers. This structure is overly complex and redundant for physics and the standard continuum, making it difficult to support the practical needs of modern analysis.
+	
+	\subsection{The Perspective of Wavefront Dynamics}
+	This paper aims to propose a novel framework of \textbf{Wavefront Dynamics}. Its core objective is to build a solid constructive bridge between the ``potential infinity'' of intuitionism and the ``actual infinity'' of classical analysis, while completely avoiding the pathological computational complexity of surreal numbers. 
+	
+	This generative philosophy is deeply inspired by the construction of the \textit{Alexander Horned Sphere} in topology. Just as the horned sphere emerges as an extremely complex continuum boundary at the limit through infinite local topological deformations, our system proves that as long as the underlying discrete algebraic group is endowed with a computational power evolution mechanism, through infinite wavefront reproduction, both the macroscopic cardinality and the microscopic topology of the continuum will naturally emerge as limit structures. 
+	
+	Furthermore, this approach resonates with the concept of ``computational complexity'' in Algorithmic Information Theory and the philosophy of ``emergent spacetime'' in modern physics. Here, real numbers are no longer a static point set imposed by axioms, but the inevitable algebraic corollary of the exhaustive evolution of underlying computational power.
+	
+	\subsection{Overview of the Main Pipeline}
+	The main thread of this paper can be summarized by the following pipeline:
+	\[
+	(u,v)
+	\longmapsto
+	(x,w)=(\pi(u),\pi(v))
+	\longmapsto
+	q=x-w.
+	\]
+	That is: \textbf{The underlying system first generates a two-dimensional multiplicative phase point, and the traditional rational axis is merely a one-dimensional observation layer obtained through a ``difference readout''.}
+	
+	\section{Exponential Filtration, Independent Multiplicative Wavefronts, and Dedekind Filters via Difference Readout}
+	
+	\subsection{The Underlying Exponential Space: Pure Algebraic Generation Depth}
+	The underlying system is primarily not a numerical space, but an \textbf{exponential generation space}. It only records which prime directions, with what exponents, and through how many algebraic operations a state is generated, without directly concerning the magnitude of that state on an ordinary number line.
+	
+	Let \(\mathbb{P}\) be the set of all primes:
+	\[
+	\mathbb{P} = \{p_1, p_2, p_3, \dots\} = \{2, 3, 5, \dots\}
+	\]
+	
+	Define the single-sided free abelian group:
+	\[
+	V = \bigoplus_{i \ge 1} \mathbb{Z} e_i.
+	\]
+	Any element 
+	\[
+	u = \sum_i u_i e_i
+	\]
+	has only finitely many non-zero coordinates \(u_i \neq 0\). The coordinate \(u_i\) represents the exponent in the \(i\)-th prime direction.
+	
+	We discard artificially set computational weights and directly adopt the most natural \textbf{Word Length} from geometric group theory as the evolutionary scale of the system. We define the algebraic generation depth (i.e., word length) of a single-sided exponential vector as the sum of the absolute values of all its exponents:
+	\[
+	L(u) = \sum_i |u_i|.
+	\]
+	
+	In the single-sided space, the \(k\)-th order state layer (i.e., the sphere of radius \(k\) on the algebraic graph) is:
+	\[
+	V_k = \{u \in V : L(u) = k\}.
+	\]
+	The single-sided cumulative state layer is:
+	\[
+	V_{\le k} = \bigcup_{0 \le i \le k} V_i.
+	\]
+	
+	The double-sided state space of the system consists of two independent single-sided spaces. At an evolution depth of \(k\), the left and right sides grow independently, and their double-sided effective exploration space is the independent Cartesian product of the two single-sided cumulative layers:
+	\[
+	S_{\le k} = V_{\le k} \times V_{\le k}.
+	\]
+	The initial state is:
+	\[
+	(u_0, v_0) = (0, 0).
+	\]
+	It should be noted that \((0,0)\) here is the \textbf{zero vector in the exponential space}, not the additive origin in the multiplicative phase space. Under the subsequent multiplicative projection, it corresponds to the multiplicative identity base point.
+	
+	\textbf{Core Feature of System Evolution:}
+	Since the prime basis \(\mathbb{P}\) is infinite (with cardinality \(\aleph_0\)), for any \(k \ge 1\), the width of the state layer \(V_k\) is infinite (\(|V_k| = \aleph_0\)). However, for any given state \(u\) in the space \(V\), its non-zero coordinates are finite, so it must be generated for the first time at some \textbf{unique and finite} depth \(k\). This replaces the vague concept of computational budget with a rigorous algebraic depth.
+	
+	\subsection{Multiplicative Evaluation Mapping: From Exponential States to Multiplicative Phase Points}
+	On the principal branch of rational numbers, we define the single-sided multiplicative evaluation mapping
+	\[
+	\pi : V \longrightarrow \mathbb{Q}_{>0}
+	\]
+	as
+	\[
+	\pi(u) = \prod_i p_i^{u_i}.
+	\]
+	Since \(u\) has only finitely many non-zero coordinates, the above product is always a finite product. This mapping satisfies \(\pi(u+u') = \pi(u)\pi(u')\), thus addition in the exponential space is transformed into multiplication of positive rational numbers.
+	
+	Now we define the double-sided multiplicative phase point mapping
+	\[
+	\Pi : V \times V \longrightarrow (\mathbb{Q}_{>0})^2
+	\]
+	as
+	\[
+	\Pi(u, v) = (\pi(u), \pi(v)).
+	\]
+	Let
+	\[
+	x = \pi(u), \qquad w = \pi(v).
+	\]
+	Then
+	\[
+	\Pi(u, v) = (x, w).
+	\]
+	Here, \(x, w\) are not coordinates in an ordinary additive plane, but two \textbf{multiplicative projection quantities}.
+	
+	The initial exponential state satisfies
+	\[
+	\Pi(0, 0) = (1, 1).
+	\]
+	Therefore, \((1,1)\) should be called the \textbf{multiplicative identity base point}, rather than the additive origin.
+	
+	\subsection{Multiplicative Wavefronts and the Backtracking-Free Exclusion Mechanism}
+	Any positive rational number \(q \in \mathbb{Q}_{>0}\) can be uniquely written as \(q = \prod_i p_i^{a_i}\), where \(a_i \in \mathbb{Z}\). We define the single-sided \(k\)-th order multiplicative wavefront as:
+	\[
+	W_k^+ = \{q \in \mathbb{Q}_{>0} : L(q) = k\}.
+	\]
+	In particular, \(W_0^+ = \{1\}\).
+	
+	From the perspective of algebraic generation, the single-sided wavefront \(W_k^+\) follows an extremely elegant recursive generation rule. Let the generator basis be \(S_{\mathbb{P}} = \mathbb{P} \cup \mathbb{P}^{-1}\). The evolution of the wavefront is driven jointly by basis multiplication and an \textbf{Exclusion Mechanism}:
+	\[
+	W_{k+1}^+ = (W_k^+ \cdot S_{\mathbb{P}}) \setminus \bigcup_{i=0}^k W_i^+
+	\]
+	\textit{(Explanation: Multiply the previous layer's front with all basis elements, and then strictly exclude all elements that have already appeared in historical layers, thereby preventing backtracking of generation paths.)}
+	
+	\textbf{Toy Example: Wavefront Evolution under a Truncated Basis}
+	To intuitively demonstrate the exclusion mechanism, suppose we are in a truncated universe consisting only of the first four primes, with the basis \(S_{toy} = \{2, 3, 5, 7, 1/2, 1/3, 1/5, 1/7\}\).
+	\begin{itemize}
+		\item \textbf{Depth 0:} \(W_0^+ = \{1\}\)
+		\item \textbf{Depth 1:} Multiply \(W_0^+\) with the basis and exclude \(W_0^+\):
+		\[ W_1^+ = \{2, 3, 5, 7, 1/2, 1/3, 1/5, 1/7\} \]
+		\item \textbf{Depth 2:} Multiply \(W_1^+\) with the basis. This generates a large number of combinations, but the exclusion mechanism plays a key role. For example, \(2 \times 2 = 4\) (kept); \(2 \times 3 = 6\) (kept); but \(2 \times (1/2) = 1\) (\textbf{Note: \(1 \in W_0^+\), excluded by history!}). Ultimately, \(W_2^+\) contains exactly the simplest fractions formed by multiplying exactly two basis elements:
+		\[ W_2^+ = \left\{ 4, 9, 25, 49, 6, 10, 14, 15, \dots, \frac{1}{4}, \frac{1}{6}, \dots, \frac{3}{2}, \frac{2}{3}, \frac{5}{2}, \dots \right\} \]
+	\end{itemize}
+	
+	Returning to the complete infinite basis, when the system evolves to depth \(k\), the left and right sides generate independently. The cumulative wavefront layer in the two-dimensional multiplicative phase space is the independent Cartesian product of the single-sided wavefronts:
+	\[
+	\Omega_{\le k}^\times = \Pi(S_{\le k}) = W_{\le k}^+ \times W_{\le k}^+.
+	\]
+	Here, \(\Omega_{\le k}^\times \subset (\mathbb{Q}_{>0})^2\) is the object first generated by the underlying system at the macroscopic level. In a logarithmic sense, it forms a square grid expanding continuously outward.
+	
+	\subsection{Difference Readout: From Multiplicative Phase Points to a One-Dimensional Rational Scale}
+	To interface with the traditional real number order structure, we introduce a one-dimensional observational readout:
+	\[
+	\Delta : (\mathbb{Q}_{>0})^2 \longrightarrow \mathbb{Q}
+	\]
+	defined as
+	\[
+	\Delta(x, w) = x - w.
+	\]
+	Thus we obtain the difference readout mapping
+	\[
+	\Phi_- = \Delta \circ \Pi.
+	\]
+	That is,
+	\[
+	\Phi_-(u, v) = \pi(u) - \pi(v) = x - w.
+	\]
+	The subscript \(-\) is used here to emphasize that it is a \textbf{difference readout}.
+	
+	Therefore, when the system evolves to depth \(k\), the generated cumulative difference wavefront is:
+	\[
+	\Omega_{\le k}^- = \Phi_-(S_{\le k}) = \Delta(\Omega_{\le k}^\times).
+	\]
+	
+	The role of the difference readout is to compress the two-dimensional multiplicative phase point \((x, w)\) into a one-dimensional rational number \(q = x - w\). This step is not the entirety of the underlying structure, but an observational method oriented towards the traditional ordered number line. The main thread of the system is:
+	\[
+	(u, v) \longmapsto (x, w) \longmapsto q = x - w.
+	\]
+	
+	\subsection{The Difference Wavefront Exhausts the Entire Rational Axis}
+	Although the underlying layer only uses positive rational multiplicative branches, the difference readout can generate the entire rational number axis.
+	
+	\begin{theorem}
+		\[
+		\bigcup_{k \ge 0} \Omega_{\le k}^- = \mathbb{Q}.
+		\]
+	\end{theorem}
+	\begin{proof}
+		Take any \(r \in \mathbb{Q}\).
+		If \(r = 0\), then \(r = 1 - 1 \in \Omega_{\le 0}^-\).
+		If \(r > 0\), then \(r = (r + 1) - 1\), where \(r + 1 \in \mathbb{Q}_{>0}\).
+		If \(r < 0\), then \(r = 1 - (1 - r)\), where \(1 - r \in \mathbb{Q}_{>0}\).
+		
+		Since any positive rational number has a finite prime factorization, either \(r + 1\) or \(1 - r\) has a finite multiplicative word length \(L\). Therefore, any \(r \in \mathbb{Q}\) will inevitably emerge as a difference readout for the first time at some finite depth \(k\) (i.e., when the single-sided evolution depth covers this word length).
+	\end{proof}
+	
+	This shows that the traditional rational number axis in this system is not a pre-given static continuum, but an observation layer that gradually develops layer by layer as the depth \(k\) increases, generated by the two-dimensional multiplicative wavefront through the difference readout.
+	
+	\subsection{First Generation Depth and Wavefront Interference}
+	For the multiplicative phase point itself, the algebraic depth is clear and unique. If \(x \in \mathbb{Q}_{>0}\), its single-sided depth is simply \(L(x)\).
+	
+	However, for the rational number \(q = x - w\) obtained by the difference readout, the situation is different. This is because the same \(q\) may have many different multiplicative representations, for example:
+	\[
+	1 = 2 - 1 = 3 - 2 = \frac{3}{2} - \frac{1}{2} = \cdots
+	\]
+	Since \(x\) and \(w\) evolve independently in this chapter, to generate the difference \(q\), the system must evolve to a depth sufficient to cover both \(x\) and \(w\) simultaneously. Therefore, the generation depth of a rational number \(q\) should be defined as its \textbf{first generation depth} (i.e., the maximum of the left and right word lengths):
+	\[
+	C_-(q) = \min\{k : q \in \Omega_{\le k}^-\}.
+	\]
+	Equivalently,
+	\[
+	C_-(q) = \min\{\max(L(x), L(w)) : x, w \in \mathbb{Q}_{>0}, \ x - w = q\}.
+	\]
+	Because the difference wavefront exhausts \(\mathbb{Q}\), \(C_-(q)\) is finite for every \(q \in \mathbb{Q}\).
+	
+	Furthermore, we can define the representation multiplicity of \(q\) first generated at depth \(k\):
+	\[
+	m_k(q) = \#\{(x, w) \in \mathbb{Q}_{>0}^2 : x - w = q \text{ and } \max(L(x), L(w)) = k\}.
+	\]
+	These quantities record the ``interference strength'' of a rational number in the multiplicative wavefront. In this system, a rational number not only has a magnitude but also carries additional generation information: its algebraic depth of first emergence \(C_-(q)\), and its representation multiplicity in different depth layers.
+	
+	
+	\subsection{Dynamic Dedekind Filters via Deterministic Black-Box Topological Discriminators}
+	
+	Before constructing the filter, we first formalize the interaction mechanism between the generated wavefront and the unknown target.
+	
+	\begin{definition}[Deterministic Black-Box Topological Discriminator]
+		Let \(T\) be an unknown target entity (e.g., a real number in the traditional sense). A \textit{deterministic black-box topological discriminator} is a computable decider \(f_T\) that provides strict, non-stochastic relative positional information between a queried state and the target \(T\). In the current one-dimensional rational observation layer, the discriminator is defined as:
+		\[
+		f_T : \mathbb{Q} \longrightarrow \{-1, 0, +1\}
+		\]
+		where the outputs strictly correspond to the topological relations: ``to the left of'' (\(q < T\)), ``exact hit'' (\(q = T\)), and ``to the right of'' (\(q > T\)). 
+		
+		\textit{Remark:} This deterministic topological discrimination is independent of any metric distance. 
+		
+	\end{definition}
+	
+	Now, suppose the querying party seeks the unknown target \(T\). They do not need to provide the decimal expansion of \(T\), but only need to query the deterministic black-box topological discriminator \(f_T\). When the system generates a certain difference wavefront rational number \(q\), the black box only answers whether \(q\) is to the left, right, or exactly at \(T\). It never answers what the metric distance \(|q - T|\) is.
+	
+	At depth \(k\), the system has generated a finite subset \(D_k = \Omega_{\le k}^-\).
+	
+	If there exists \(q_* \in D_k\) such that \(f_T(q_*) = 0\) (i.e., \(q_* = T\)), then the target is directly hit at a finite depth, and the filter degenerates to a single point:
+	\[
+	I_k = [q_*, q_*].
+	\]
+	
+	If it has not been hit yet, the system divides all points in \(D_k\) into two classes according to the discriminator's deterministic return values:
+	\[
+	D_k^- = \{q \in D_k : f_T(q) = -1\}, \qquad D_k^+ = \{q \in D_k : f_T(q) = +1\}.
+	\]
+	We define the current greatest lower bound (supremum) and least upper bound (infimum) as:
+	\[
+	L_k = \sup D_k^-, \qquad U_k = \inf D_k^+.
+	\]
+	Thus we obtain the Dedekind interval at the current depth:
+	\[
+	I_k = [L_k, U_k].
+	\]
+	As the depth increases, the cumulative wavefront expands, meaning \(D_k \subseteq D_{k+1}\). Therefore, the bounds satisfy \(L_k \le L_{k+1}\) and \(U_{k+1} \le U_k\). The intervals are naturally nested:
+	\[
+	I_{k+1} \subseteq I_k.
+	\]
+	Through this purely topological interaction, we obtain a filter base dynamically generated by the algebraic wavefront: \(\mathcal{F}_T = \{I_k : k \ge k_0\}\).
+
+	
+	\subsection{Convergence: The \(\varepsilon-N\) Game under Finite Evolution Depth}
+	We now prove that the dynamic Dedekind filter indeed converges to the target \(T\). We do not use traditional limit language, but rather prove through an \(\varepsilon-k_0\) game construction at finite depth: \textbf{As long as the evolution depth is sufficient (but strictly finite), the interval can reach arbitrary precision.}
+	
+	\begin{theorem}[Exact Hit for Rational Targets]
+		If \(T \in \mathbb{Q}\), by the exhaustion property of the difference wavefront, there exists a finite depth \(C_-(T)\) such that \(T \in \Omega_{\le C_-(T)}^-\). The system will receive the black box return \(q = T\) in finite steps, and the filter degenerates to a single point. Rational targets are precisely hit at a finite depth.
+	\end{theorem}
+	
+	\begin{theorem}[Finite-Depth Interval Capture for Irrational Targets]
+		If \(T \notin \mathbb{Q}\), an exact hit in finite steps will not occur. However, for any given error tolerance \(\varepsilon > 0\), the system can capture the target \(T\) within an interval of length less than \(\varepsilon\) at some \textbf{finite depth} \(k_0\).
+	\end{theorem}
+	\begin{proof}
+		The proof proceeds in two steps:
+		
+		\textbf{Step 1: Finite Generability of Boundary Rationals.}
+		By the density of rational numbers in the real order, we can always choose two rational numbers \(r, s\) satisfying:
+		\[
+		r < T < s \quad \text{and} \quad s - r < \varepsilon
+		\]
+		Since \(r\) and \(s\) are both rational numbers, according to Theorem 2.2 (Exact Hit for Rational Targets) and the exhaustion theorem in Section 2.5, they both have well-defined, finite first generation depths. That is, \(C_-(r)\) and \(C_-(s)\) must be finite natural numbers.
+		
+		\textbf{Step 2: Interval Capture at Finite Depth.}
+		Take the finite depth:
+		\[
+		k_0 = \max\{C_-(r), C_-(s)\}
+		\]
+		When the system evolves to the finite depth \(k_0\), both \(r\) and \(s\) have already been generated by the difference wavefront (i.e., \(r, s \in D_{k_0}\)).
+		At this point, since \(r < T\), \(r\) becomes a candidate for the generated lower bound; since \(s > T\), \(s\) becomes a candidate for the generated upper bound. Therefore, the bounds at the current depth must satisfy:
+		\[
+		L_{k_0} \ge r \quad \text{and} \quad U_{k_0} \le s
+		\]
+		Thus, for any \(k \ge k_0\), the generated Dedekind interval \(I_k = [L_k, U_k]\) satisfies:
+		\[
+		I_k \subseteq [r, s]
+		\]
+		Its interval length is:
+		\[
+		U_k - L_k \le s - r < \varepsilon
+		\]
+		This proves that the system does not need to resort to infinite limits; as long as it evolves to a completely finite depth \(k_0\), it can capture the target \(T\) with any given precision \(\varepsilon\). The entire convergence process is completely built upon finite-depth algebraic generation and black-box determination.
+	\end{proof}
+	
+	\subsection{Summary and Outlook}
+	The core structure of this chapter can be summarized in three layers:
+	\begin{enumerate}
+		\item \textbf{Single-Sided Independent Evolution:} The left and right sides \((u, v)\) grow independently in the exponential space, and their system evolution scale depends on the maximum of the single-sided word lengths \(\max(L(u), L(v))\).
+		\item \textbf{Two-Dimensional Multiplicative Phase Points:} Projected to \((x, w) \in (\mathbb{Q}_{>0})^2\). Independent evolution generates a square wavefront grid expanding continuously outward in a logarithmic sense.
+		\item \textbf{Difference Readout:} \(q = x - w\). It compresses the two-dimensional multiplicative phase point into a point on the traditional rational number axis, forming a convergent dynamic Dedekind filter under black-box determination.
+	\end{enumerate}
+	
+	\textbf{Outlook: From Independent Evolution to Coupled Partitioning}
+	In this chapter, the difference readout is a lossy one-dimensional observation, and we assumed that \(x\) and \(w\) enjoy independent computational power. However, if we view the system as a unified multiplicative dynamical entity, where every prime multiplication consumes one unit of total system energy, the evolution scale will no longer be the maximum of the single sides, but the \textbf{Total Budget \(B = L(x) + L(w)\)}.
+	
+	Once the total budget is introduced, the system must perform \textbf{Word Length Partitioning} between \(x\) and \(w\). This competition for resources will break the independent square grid seen in this chapter, causing constant-product (hyperbolic) and constant-ratio (ray) structures in the two-dimensional phase space to interweave. Subsequent work (Chapter 2) will directly enter this complete two-dimensional multiplicative toric system, studying its topological dynamics and fractal dimension transitions driven by the total budget.
+	
+	% 参考文献 (Bibliography)
+	\bibliographystyle{amsplain} 
+	\begin{thebibliography}{9}
+		\bibitem{conway2000}
+		Conway, J. H. \textit{On Numbers and Games}. A K Peters/CRC Press, 2000.
+		\bibitem{brouwer1912}
+		Brouwer, L. E. J. \textit{Intuitionism and Formalism}. Bulletin of the American Mathematical Society, 1913.
+	\end{thebibliography}
+	
+\end{document}
