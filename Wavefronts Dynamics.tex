@@ -71,7 +71,7 @@
 	
 	\subsection{Historical Context and the Nature of the Continuum}
 	\label{subsec:historical}
-	In the standard ZFC (Zermelo-Fraenkel set theory with the Axiom of Choice) framework, the construction of the real continuum carries a fundamentally ``non-constructive'' and ``existential'' character. The real line is conceptualized as a completed, static continuum composed of extensionless points \cite{bell2005continuous}. While ZFC provides an exceptionally powerful apparatus for classical analysis, the size of the continuum remains independent of the standard axioms, as demonstrated by the undecidability of the Continuum Hypothesis \cite{godel1947what, cohen1966set} and modern perspectives on the set-theoretic multiverse \cite{hamkins2012set}. Furthermore, the reliance on the Axiom of Choice allows for the existence of mathematically rigorous yet computationally and physically unrealizable structures, such as non-measurable sets and paradoxical decompositions \cite{moore2012zermelo, wagon1993banach}. These purely existential results highlight a fundamental gap between the static set-theoretic continuum and the algorithmic, generative nature of modern computational sciences.
+	In the standard ZFC (Zermelo--Fraenkel set theory with the Axiom of Choice) framework, the construction of the real continuum carries a fundamentally ``non-constructive'' and ``existential'' character. The real line is conceptualized as a completed, static continuum composed of extensionless points \cite{bell2005continuous}. While ZFC provides an exceptionally powerful apparatus for classical analysis, the size of the continuum remains independent of the standard axioms, as demonstrated by the undecidability of the Continuum Hypothesis \cite{godel1947what, cohen1966set} and modern perspectives on the set-theoretic multiverse \cite{hamkins2012set}. Furthermore, the reliance on the Axiom of Choice allows for the existence of mathematically rigorous yet computationally and physically unrealizable structures, such as non-measurable sets and paradoxical decompositions \cite{moore2012zermelo, wagon1993banach}. These purely existential results highlight a fundamental gap between the static set-theoretic continuum and the algorithmic, generative nature of modern computational sciences.
 	
 	Throughout the history of mathematics, there has been a profound philosophical divergence regarding the essence of the continuum. While ZFC presupposes the real axis as an \textit{a priori} ``Actual Infinity'', Intuitionism and constructive mathematics, pioneered by Brouwer and Bishop, offer an alternative perspective \cite{brouwer1927domains, bishop1967foundations}. They insist that the continuum should be grasped as a ``Potential Infinity''—an ongoing, dynamic process of generation \cite{dummett2000elements, bridges1987varieties}. However, despite their rigorous algorithmic foundations, traditional constructive approaches often face challenges in mainstream analytical applications due to their heavy notational overhead and the loss of certain global geometric intuitions. 
 	
@@ -94,7 +94,6 @@
 	That is: \textbf{The underlying system first generates a two-dimensional multiplicative phase point, and the traditional rational axis is merely a one-dimensional observation layer obtained through a ``difference readout''.} This perspective shifts the foundational focus from the static continuum of real numbers to the dynamic, higher-dimensional algebraic pre-space from which observable quantities emerge.
 	
 	
-	
 	% ==========================================
 	\section{Terminology and Notation}
 	\label{sec:terminology}
@@ -110,8 +109,6 @@
 		\item \textbf{Difference Readout \(q\):} The one-dimensional rational observation \(q = x - w \in \mathbb{Q}\), obtained by projecting the two-dimensional multiplicative phase point.
 		\item \textbf{First Generation Depth \(C_-(q)\):} The minimum algebraic depth required for a rational number \(q\) to emerge via the difference readout for the very first time.
 	\end{itemize}
-	
-	
 	
 	
 
@@ -207,7 +204,7 @@
 	
 	Thus, the \textbf{first generation depth} of \(q\) is defined as the minimum required depth among all its possible multiplicative representations:
 	\[
-	C_-(q) = \min\{\max(L(x), L(w)) : x, w \in \mathbb{Q}_{>0}, \ x - w = q\}.
+	C_-(q) = \min\{\max(L(x), L(w))  \mid x, w \in \mathbb{Q}_{>0}, \ x - w = q\}.
 	\]
 	
 	While the multiplicity of these representations at deeper levels encodes rich dynamical information (acting as a form of "interference strength" within the wavefront), our current topological framework relies solely on the finiteness of \(C_-(q)\) to drive the dynamic Dedekind filters.
@@ -287,7 +284,6 @@
 	
 	\begin{figure}[htbp]
 		\centering
-		% 请确保 wavefront_to_continuum.png 在您的图片文件夹中
 		\includegraphics[width=0.95\textwidth]{wavefront_to_continuum.png}
 		\caption{Visualization of the wavefront generation. \textbf{(a)} A Cayley-like graph representing the multiplicative expansion from the prime basis at finite depths. \textbf{(b)} The projection of the difference readout \(q = x - w\) onto the 1D real line. At depths \(k=1\) and \(k=2\), the distribution shows barcode-like periodic patterns. At \(k=3\), the density of points increases significantly, illustrating the progressive coverage of the real axis.}
 		\label{fig:wavefront}
@@ -299,7 +295,7 @@
 	
 	\subsection{Approximating Irrationals via the Dynamic Filter}
 	
-	To visualize the interval nesting process described in Theorem 5.4, we apply the dynamic Dedekind filter to an irrational target. We use the Feigenbaum constant \(\delta \approx 4.6692\) \cite{feigenbaum1978quantitative} as the test value.
+	To visualize the interval nesting process described in Theorem \ref{thm:finite_capture}, we apply the dynamic Dedekind filter to an irrational target. We use the Feigenbaum constant \(\delta \approx 4.6692\) \cite{feigenbaum1978quantitative} as the test value.
 	
 	\begin{figure}[htbp]
 		\centering
@@ -311,7 +307,7 @@
 	
 	Figure \ref{fig:filter_feigenbaum} illustrates the convergence of the nested intervals generated by the filter. The left panel shows that at each depth \(k\), the filter identifies a lower bound \(L_k\) and an upper bound \(U_k\) from the available wavefront, enclosing the target \(\delta\). 
 	
-	The right panel plots the interval width \(|U_k - L_k|\) on a logarithmic scale. The data shows a monotonic decrease in the approximation error as the depth \(k\) increases. At depth \(k=7\), the precision reaches approximately \(10^{-4}\). This provides a concrete example of how the algorithm approximates a real number through finite steps, confirming the theoretical bounds established in Section 5.
+	The right panel plots the interval width \(|U_k - L_k|\) on a logarithmic scale. The data shows a monotonic decrease in the approximation error as the depth \(k\) increases. At depth \(k=7\), the precision reaches approximately \(10^{-4}\). This provides a concrete example of how the algorithm approximates a real number through finite steps, confirming the theoretical bounds established in Section \ref{sec:dedekind}.
 	
 
 
@@ -347,6 +343,11 @@
 	
 	This suggests that irrational numbers can be fundamentally classified not just by their algebraic properties or Diophantine approximation measures, but by their \textit{wavefront capture complexity}. Future research along this trajectory promises to provide new methodological tools for computable analysis, potentially revealing deep connections between discrete algorithmic dynamics, topological order, and the fine-grained computational structure of the real continuum.
 	
+	\subsection{Outlook: Lazy Evaluation and Novel Data Structures}
+	\label{subsec:data_structures}
+	Beyond computable analysis, our experimental implementations reveal a promising application in data structure design. While the theoretical framework assumes a simultaneous and exhaustive evolution of the entire prime basis to rigorously establish topological completeness, algorithmic implementations need not be so rigid. 
+	
+	In practice, the dynamic Dedekind filter can be abstracted as a fundamental comparison operator (\texttt{cmp} function) for a storage system. By introducing \textit{lazy evaluation}, the wavefront evolution might be triggered on-demand, expanding the algebraic depth only along the specific branches required to resolve a target's relative order. If this holds, the wavefront dynamics could serve as the mathematical foundation for a novel class of adaptive search trees or dynamic storage structures, where the precision of the numerical representation naturally scales with the local query density.
 	
 	\bibliographystyle{amsplain}  
 	\bibliography{ref}     
