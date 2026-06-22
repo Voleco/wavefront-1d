@@ -1,3 +1,17 @@
 
 
 https://doi.org/10.5281/zenodo.20779640
+
+
+@misc{chen_2026_20779640,
+  author       = {Chen, Jingwei},
+  title        = {From Primes to the Continuum: Dynamically
+                   Rebuilding the 1D Real Line via Multiplicative
+                   Wavefronts
+                  },
+  month        = jun,
+  year         = 2026,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.20779640},
+  url          = {https://doi.org/10.5281/zenodo.20779640},
+}
